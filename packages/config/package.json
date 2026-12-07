@@ -6,13 +6,14 @@
   "types": "./src/index.ts",
   "scripts": {
     "dev": "tsc --watch",
-    "build": "tsc",
+    "build": "tsc --noEmit",
     "lint": "biome check src/",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "tailwindcss": "^4.0.0"
+    "@akarasa/types": "workspace:*",
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
