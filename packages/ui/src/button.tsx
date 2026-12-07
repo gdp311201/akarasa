@@ -12,6 +12,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   children: ReactNode;
   fullWidth?: boolean;
+  asChild?: boolean;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {

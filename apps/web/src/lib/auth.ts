@@ -5,7 +5,7 @@ import Email from 'next-auth/providers/email';
 import { db } from '@akarasa/db';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY ?? 're_dummy_build_key');
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
@@ -24,7 +24,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       from: process.env.RESEND_FROM!,
       sendVerificationRequest: async ({ identifier, url, provider }) => {
         await resend.emails.send({
-          from: provider.from,
+          from: provider.from ?? 'noreply@akarasa.id',
           to: identifier,
           subject: 'Masuk ke akarasa — tautan ajaib Anda',
           html: `

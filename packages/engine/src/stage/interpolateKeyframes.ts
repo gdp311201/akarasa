@@ -1,4 +1,5 @@
 import type { Keyframe } from '@akarasa/types';
+export type { Keyframe };
 
 /**
  * Linear interpolation between two numbers.
