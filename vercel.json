@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "monorepoManager": "pnpm",
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
   "devCommand": "pnpm dev",
@@ -9,22 +8,5 @@
   "regions": ["sin1"],
   "github": {
     "silent": true
-  },
-  "env": {
-    "NEXT_PUBLIC_APP_URL": "@akarasa-app-url"
-  },
-  "build": {
-    "env": {
-      "DATABASE_URL": "@akarasa-database-url",
-      "DIRECT_URL": "@akarasa-direct-url",
-      "NEXTAUTH_SECRET": "@akarasa-nextauth-secret",
-      "MIDTRANS_SERVER_KEY": "@akarasa-midtrans-server-key",
-      "MIDTRANS_CLIENT_KEY": "@akarasa-midtrans-client-key",
-      "S3_ENDPOINT": "@akarasa-s3-endpoint",
-      "S3_BUCKET": "@akarasa-s3-bucket",
-      "S3_ACCESS_KEY_ID": "@akarasa-s3-access-key",
-      "S3_SECRET_ACCESS_KEY": "@akarasa-s3-secret-key",
-      "RESEND_API_KEY": "@akarasa-resend-api-key"
-    }
   }
 }
