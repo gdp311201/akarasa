@@ -145,10 +145,10 @@ export const templateRepo = {
 
 export const orderRepo = {
   findById: (id: string) =>
-    db.order.findUnique({ include: { addOns: { include: { addOn: true } }, tier: true, invitation: true } }, ),
+    db.order.findUnique({ where: { id }, include: { addOns: { include: { addOn: true } }, tier: true, invitation: true } }),
 
   findByMidtransOrderId: (midtransOrderId: string) =>
-    db.order.findUnique({ where: { midtransOrderId }, include: { tier: true, addOns: true } }),
+    db.order.findUnique({ where: { midtransOrderId }, include: { tier: true, addOns: true, invitation: true } }),
 
   findByUserId: (userId: string) =>
     db.order.findMany({ where: { userId }, include: { tier: true }, orderBy: { createdAt: 'desc' } }),
@@ -175,8 +175,8 @@ export const analyticsRepo = {
       where: { invitationId },
       create: {
         invitationId,
-        totalViews: { increment: 1 },
-        uniqueViews: { increment: isUnique ? 1 : 0 },
+        totalViews: 1,
+        uniqueViews: isUnique ? 1 : 0,
       },
       update: {
         totalViews: { increment: 1 },
@@ -194,7 +194,7 @@ export const analyticsRepo = {
     } as const;
     return db.invitationAnalytics.upsert({
       where: { invitationId },
-      create: { invitationId, [fieldMap[event]]: { increment: 1 } },
+      create: { invitationId, [fieldMap[event]]: 1 },
       update: { [fieldMap[event]]: { increment: 1 } },
     });
   },

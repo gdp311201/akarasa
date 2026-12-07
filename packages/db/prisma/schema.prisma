@@ -271,7 +271,7 @@ model AddOn {
   isPublished Boolean  @default(true)
   sortOrder   Int      @default(0)
 
-  orders Order[]
+  orderAddOns OrderAddOn[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -307,6 +307,7 @@ model Order {
 
   // Promo
   promoCode       String?
+  promo           PromoCode? @relation(fields: [promoCode], references: [code])
 
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -341,7 +342,8 @@ model Invitation {
   couple        Couple?          @relation(fields: [coupleId], references: [id], onDelete: Cascade)
   template      Template?        @relation(fields: [templateId], references: [id])
   tier          Tier             @relation(fields: [tierCode], references: [code])
-  order         Order?
+  orderId       String?          @unique
+  order         Order?           @relation(fields: [orderId], references: [id])
 
   status        InvitationStatus @default(DRAFT)
   isPreview     Boolean          @default(false)
@@ -373,7 +375,8 @@ model Invitation {
   openInvitationLabel String      @default("Buka Undangan")
 
   // Custom domain
-  customDomain   String?
+  customDomain      String?
+  customDomainRecord CustomDomain? @relation("CustomDomainInvitation")
 
   // RSVP config
   rsvpEnabled    Boolean          @default(true)
@@ -547,7 +550,7 @@ model InvitationAnalytics {
 model CustomDomain {
   id          String   @id @default(cuid())
   domain      String   @unique
-  invitationId String?
+  invitationId String? @unique
   invitation  Invitation? @relation("CustomDomainInvitation", fields: [invitationId], references: [id])
 
   userId      String
