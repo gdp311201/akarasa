@@ -1,0 +1,600 @@
+// ===========================================================================
+// akarasa — Prisma schema
+// PostgreSQL (Neon / Supabase / Vercel Postgres)
+// ===========================================================================
+
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../node_modules/@prisma/client"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ===========================================================================
+// ENUMS
+// ===========================================================================
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TierCode {
+  ESSENTIAL
+  PREMIUM
+  ROYAL
+}
+
+enum TemplateSeries {
+  ELEGANT
+  ROYAL
+}
+
+enum Religion {
+  ISLAM
+  CHRISTIAN
+  CHINESE
+  SECULAR
+}
+
+enum Badge {
+  BEST_SELLER
+  NEW
+  NONE
+}
+
+enum CoverType {
+  STAGE_PARALLAX
+  PHOTO
+  VIDEO
+  SLIDESHOW
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  EXPIRED
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  CREDIT_CARD
+  EWALLET
+  QRIS
+  CONVENIENCE_STORE
+  VIRTUAL_ACCOUNT
+}
+
+enum InvitationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+  EXPIRED
+}
+
+enum RSVPStatus {
+  PENDING
+  ATTENDING
+  NOT_ATTENDING
+  MAYBE
+}
+
+enum GiftType {
+  BANK_TRANSFER
+  PHYSICAL
+  REGISTRY
+  EWALLET
+}
+
+// ===========================================================================
+// USER & AUTH
+// ===========================================================================
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  phone         String?
+  image         String?
+  role          Role     @default(USER)
+  emailVerified DateTime?
+
+  // OAuth
+  accounts Account[]
+
+  // Relations
+  couples    Couple[]
+  orders     Order[]
+  sessions   Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ===========================================================================
+// COUPLE & WEDDING DATA
+// ===========================================================================
+
+model Couple {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Bride
+  brideName       String?
+  brideFullName   String?
+  brideFatherName String?
+  brideMotherName String?
+  brideIG         String?
+  brideOrder      Int      @default(1)
+
+  // Groom
+  groomName       String?
+  groomFullName   String?
+  groomFatherName String?
+  groomMotherName String?
+  groomIG         String?
+  groomOrder      Int      @default(2)
+
+  // Story
+  loveStory       Json?
+  quoteText       String?
+  quoteAuthor     String?
+
+  invitations Invitation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// ===========================================================================
+// TEMPLATE CATALOG
+// ===========================================================================
+
+model Template {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  name        String
+  series      TemplateSeries
+  badge       Badge          @default(NONE)
+  religion    Religion
+  mood        String[]       @default([])
+  description String?
+  previewUrl  String?
+  coverType   CoverType
+  palette     Json
+  typography  Json
+  verse       Json
+  sections    String[]
+  config      Json
+
+  tierAvailable TierCode[]
+
+  isPublished Boolean @default(false)
+  sortOrder   Int     @default(0)
+
+  invitations Invitation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([series, isPublished])
+  @@index([religion, isPublished])
+}
+
+// ===========================================================================
+// TIER (PRICING)
+// ===========================================================================
+
+model Tier {
+  code         TierCode @id
+  name         String
+  description  String
+  price        Int // in IDR (Rp)
+  activePrice  Int? // promo price (nullable)
+  features     String[]
+  maxGuests    Int     @default(250)
+  maxEvents    Int     @default(2)
+  maxSections  Int     @default(13)
+  customDomain Boolean  @default(false)
+  qrCheckIn    Boolean  @default(false)
+  rsvpFields   String[] @default(["name", "message", "attendance", "count"])
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+
+  addOns    AddOn[]
+  orders    Order[]
+  invitations Invitation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AddOn {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  price       Int
+  tierCode    TierCode?
+  tier        Tier?     @relation(fields: [tierCode], references: [code])
+
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+
+  orders Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tierCode])
+}
+
+// ===========================================================================
+// ORDER & PAYMENT
+// ===========================================================================
+
+model Order {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tierCode        TierCode
+  tier            Tier         @relation(fields: [tierCode], references: [code])
+
+  basePrice       Int
+  addOnsTotal     Int          @default(0)
+  discountTotal   Int          @default(0)
+  totalAmount     Int
+  status          OrderStatus  @default(PENDING)
+
+  // Midtrans
+  midtransOrderId String?      @unique
+  midtransSnapUrl String?
+  paymentMethod   PaymentMethod?
+  paidAt          DateTime?
+
+  addOns          OrderAddOn[]
+  invitation      Invitation?
+
+  // Promo
+  promoCode       String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderAddOn {
+  id        String @id @default(cuid())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  addOnId   String
+  addOn     AddOn  @relation(fields: [addOnId], references: [id])
+  price     Int
+
+  @@unique([orderId, addOnId])
+}
+
+// ===========================================================================
+// INVITATION
+// ===========================================================================
+
+model Invitation {
+  id            String           @id @default(cuid())
+  slug          String           @unique
+  userId        String
+  coupleId      String?
+  templateId    String?
+  tierCode      TierCode
+
+  couple        Couple?          @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  template      Template?        @relation(fields: [templateId], references: [id])
+  tier          Tier             @relation(fields: [tierCode], references: [code])
+  order         Order?
+
+  status        InvitationStatus @default(DRAFT)
+  isPreview     Boolean          @default(false)
+
+  // Wedding details (override-able from couple default)
+  brideName     String
+  groomName     String
+  weddingDate   DateTime?
+  events        Json             // Array<EventConfig>
+  venue         Json             // { name, address, mapsUrl, lat, lng }
+  dresscode     Json?            // { swatches: [{name, hex}], note }
+  verse         Json?            // override template verse
+
+  // Visual customization (override template)
+  paletteOverride Json?
+  typographyOverride Json?
+  coverAssets    Json?
+  galleryImages  String[]  @default([])
+  musicUrl       String?
+  videoUrl       String?
+  liveStreamUrl  String?
+
+  // Section config
+  sectionConfig  Json             // { sections: [], order: [], hidden: [] }
+  customContent  Json?            // per-section custom content (love story, gift, etc.)
+
+  // Personalization
+  guestGreeting  String           @default("Kepada Bapak/Ibu/Saudara/i")
+  openInvitationLabel String      @default("Buka Undangan")
+
+  // Custom domain
+  customDomain   String?
+
+  // RSVP config
+  rsvpEnabled    Boolean          @default(true)
+  rsvpFields     String[]         @default(["name", "message", "attendance", "count"])
+  rsvpDeadline   DateTime?
+
+  // Gift config
+  gifts          Gift[]
+
+  // QR check-in
+  qrCheckInEnabled Boolean        @default(false)
+
+  guests         Guest[]
+  rsvps          RSVP[]
+  analytics      InvitationAnalytics?
+
+  publishedAt    DateTime?
+  expiresAt      DateTime?        // tier-based (essential = 3 months, premium = 6, royal = 12)
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([userId])
+  @@index([slug])
+  @@index([status])
+  @@index([templateId])
+}
+
+// ===========================================================================
+// GUEST LIST
+// ===========================================================================
+
+model Guest {
+  id           String   @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  name         String
+  nickname     String?
+  email        String?
+  phone        String?
+  groupLabel   String? // "Keluarga", "Teman", "Kantor", etc.
+
+  // Personalization (for split invitation)
+  inviteToken  String   @unique @default(cuid())
+  maxPax       Int      @default(2)
+  sessionLabel String?  // "Akad", "Resepsi" — for split session
+
+  // Tracking
+  invitedAt    DateTime?
+  viewedAt     DateTime?
+  openedCount  Int      @default(0)
+
+  rsvp         RSVP?
+
+  // QR check-in
+  qrCode       String?
+  checkedInAt  DateTime?
+  checkedInBy  String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([invitationId])
+  @@index([inviteToken])
+  @@index([groupLabel])
+}
+
+// ===========================================================================
+// RSVP & WISHES
+// ===========================================================================
+
+model RSVP {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guestId      String?    @unique
+  guest        Guest?     @relation(fields: [guestId], references: [id], onDelete: SetNull)
+
+  guestName    String
+  message      String     @db.Text
+  attendance   RSVPStatus @default(PENDING)
+  paxCount     Int        @default(1)
+
+  // Optional extended fields (Royal tier)
+  email        String?
+  phone        String?
+  accommodation Boolean?
+  allergies    String?
+  sessionLabel String?
+
+  isPublic     Boolean    @default(true)
+  isPinned     Boolean    @default(false)
+
+  // Moderation
+  isHidden     Boolean    @default(false)
+
+  ipAddress    String?
+  userAgent    String?
+
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([invitationId, isPublic, isHidden])
+  @@index([attendance])
+}
+
+// ===========================================================================
+// GIFT / AMPLOP DIGITAL
+// ===========================================================================
+
+model Gift {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  type         GiftType
+  label        String // "BCA", "Mandiri", "Kirim Hadiah Fisik"
+  accountNumber String?
+  accountName  String?
+  bankLogo     String?
+  eWalletType  String? // "GoPay", "OVO", "DANA", "ShopeePay"
+  eWalletNumber String?
+  eWalletQR    String?
+
+  // Physical gift
+  recipientName String?
+  phoneNumber   String?
+  address       String?
+  city          String?
+  postalCode    String?
+
+  sortOrder    Int        @default(0)
+  isHidden     Boolean    @default(false)
+
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([invitationId, isHidden])
+}
+
+// ===========================================================================
+// ANALYTICS (per invitation)
+// ===========================================================================
+
+model InvitationAnalytics {
+  invitationId    String     @id
+  invitation      Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  totalViews      Int        @default(0)
+  uniqueViews     Int        @default(0)
+  rsvpYesCount    Int        @default(0)
+  rsvpNoCount     Int        @default(0)
+  rsvpMaybeCount  Int        @default(0)
+  totalPax        Int        @default(0)
+  giftClicks      Int        @default(0)
+  galleryViews    Int        @default(0)
+  liveStreamClicks Int       @default(0)
+  mapsClicks      Int        @default(0)
+
+  // Last 30 days breakdown (JSON)
+  dailyViews      Json?
+
+  updatedAt       DateTime   @updatedAt
+}
+
+// ===========================================================================
+// CUSTOM DOMAIN (for royal+ tier)
+// ===========================================================================
+
+model CustomDomain {
+  id          String   @id @default(cuid())
+  domain      String   @unique
+  invitationId String?
+  invitation  Invitation? @relation("CustomDomainInvitation", fields: [invitationId], references: [id])
+
+  userId      String
+  verifiedAt  DateTime?
+  sslStatus   String   @default("pending") // pending, active, failed
+  dnsConfig   Json
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ===========================================================================
+// PROMO CODE
+// ===========================================================================
+
+model PromoCode {
+  code        String   @id
+  description String?
+  discountType String  // "percentage" | "fixed"
+  discountValue Int
+  maxUsage    Int      @default(100)
+  usageCount  Int      @default(0)
+  validFrom   DateTime
+  validUntil  DateTime?
+  isActive    Boolean  @default(true)
+  appliesTo   TierCode[]
+
+  orders      Order[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ===========================================================================
+// AUDIT LOG (admin)
+// ===========================================================================
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([entity, entityId])
+}

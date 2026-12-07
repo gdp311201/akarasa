@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fffcf5;
+    --foreground: #1a1611;
+  }
+
+  * {
+    @apply border-netral-300;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #4a3f2e;
+    color: #fffcf5;
+  }
+
+  /* Custom scrollbar (subtle) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c4bca8;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b8378;
+  }
+}
+
+@layer components {
+  .container-akarasa {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+
+  .heading-1 {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight tracking-tight text-akar-gelap;
+  }
+
+  .heading-2 {
+    @apply font-display text-3xl sm:text-4xl font-medium leading-tight tracking-tight text-akar-gelap;
+  }
+
+  .eyebrow {
+    @apply inline-block text-xs font-medium uppercase tracking-[0.2em] text-akar-kayu mb-3;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Snap utilities for invitation stage */
+  .snap-stage {
+    scroll-snap-type: y mandatory;
+    scroll-snap-stop: always;
+  }
+  .snap-scene {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Hide scrollbar but keep functional */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Print styles — useful for save-the-date PDF export */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}

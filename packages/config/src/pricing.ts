@@ -1,0 +1,238 @@
+import type { Tier, AddOn, TierCode } from '@akarasa/types';
+
+/**
+ * Pricing tiers — match DB seed.
+ * Prices in IDR.
+ */
+export const TIERS: Tier[] = [
+  {
+    code: 'essential',
+    name: 'Essential',
+    description: 'Untuk pernikahan intim yang hangat dan personal.',
+    price: 295000,
+    activePrice: 295000,
+    features: [
+      '1 desain Elegant Series',
+      'Hingga 250 tamu',
+      '2 sesi acara (Akad + Resepsi)',
+      '13 section undangan',
+      'Personalisasi nama tamu (?to=)',
+      'Music YouTube + tombol rotating',
+      'RSVP 4 field + ucapan real-time',
+      'Gallery 6 foto + lightbox',
+      'Wedding Gift (2 rekening + copy)',
+      'Aktif 3 bulan',
+    ],
+    maxGuests: 250,
+    maxEvents: 2,
+    maxSections: 13,
+    customDomain: false,
+    qrCheckIn: false,
+    rsvpFields: ['name', 'message', 'attendance', 'count'],
+    sortOrder: 1,
+    isActive: true,
+  },
+  {
+    code: 'premium',
+    name: 'Premium',
+    description: 'Pilihan terpopuler. Lebih banyak ruang untuk cerita kalian.',
+    price: 375000,
+    activePrice: 375000,
+    features: [
+      'Semua fitur Essential',
+      'Akses 8 desain Elegant Series',
+      'Hingga 500 tamu',
+      'Custom palette & font',
+      'Gallery hingga 12 foto',
+      'Instagram Story Template',
+      'Live Streaming link',
+      'Add to Google Calendar',
+      'Aktif 6 bulan',
+    ],
+    maxGuests: 500,
+    maxEvents: 2,
+    maxSections: 13,
+    customDomain: false,
+    qrCheckIn: false,
+    rsvpFields: ['name', 'message', 'attendance', 'count'],
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    code: 'royal',
+    name: 'Royal',
+    description: 'Pengalaman sinematik penuh. Untuk pernikahan yang ingin dikenang.',
+    price: 700000,
+    activePrice: 700000,
+    features: [
+      'Semua fitur Premium',
+      'Akses 5 desain Royal Series (sinematik)',
+      'Hingga 1000 tamu',
+      '3 sesi acara (Akad + Holy Matrimony + Resepsi / Tea Pai)',
+      'Preloader monogram inisial pasangan',
+      'Cover video background atau slideshow Ken Burns',
+      'Scroll-snap mandatory full-page',
+      'RSVP 6 field (incl. accommodation + allergies)',
+      'Rundown acara detail',
+      'Wedding Frame via Instagram Highlights',
+      'QR Check-in built-in',
+      'Custom domain (akarasa.id/<slug> → kalandomain.com)',
+      'Aktif 12 bulan',
+    ],
+    maxGuests: 1000,
+    maxEvents: 3,
+    maxSections: 16,
+    customDomain: true,
+    qrCheckIn: true,
+    rsvpFields: ['name', 'message', 'attendance', 'count', 'accommodation', 'allergies'],
+    sortOrder: 3,
+    isActive: true,
+  },
+];
+
+/**
+ * Add-ons — buy per-invitation, optional.
+ */
+export const ADDONS: AddOn[] = [
+  {
+    id: 'addon-custom-domain',
+    slug: 'custom-domain',
+    name: 'Custom Domain',
+    description: 'Pakai domain sendiri (kalian.com) sebagai ganti akarasa.id/slug.',
+    price: 150000,
+    tierCode: 'premium',
+    isPublished: true,
+    sortOrder: 1,
+  },
+  {
+    id: 'addon-qr-checkin',
+    slug: 'qr-checkin',
+    name: 'QR Check-in',
+    description: 'Generate QR per tamu, check-in real-time di lokasi acara.',
+    price: 100000,
+    tierCode: 'premium',
+    isPublished: true,
+    sortOrder: 2,
+  },
+  {
+    id: 'addon-extra-guests',
+    slug: 'extra-guests-500',
+    name: 'Extra 500 Tamu',
+    description: 'Tambah kapasitas tamu hingga 500 (di atas limit tier).',
+    price: 75000,
+    isPublished: true,
+    sortOrder: 3,
+  },
+  {
+    id: 'addon-extra-guests-1000',
+    slug: 'extra-guests-1000',
+    name: 'Extra 1000 Tamu',
+    description: 'Tambah kapasitas tamu hingga 1000 (di atas limit tier).',
+    price: 125000,
+    isPublished: true,
+    sortOrder: 4,
+  },
+  {
+    id: 'addon-extra-months-3',
+    slug: 'extra-months-3',
+    name: 'Perpanjang 3 Bulan',
+    description: 'Perpanjang masa aktif undangan 3 bulan setelah berakhir.',
+    price: 50000,
+    isPublished: true,
+    sortOrder: 5,
+  },
+  {
+    id: 'addon-extra-months-6',
+    slug: 'extra-months-6',
+    name: 'Perpanjang 6 Bulan',
+    description: 'Perpanjang masa aktif undangan 6 bulan setelah berakhir.',
+    price: 90000,
+    isPublished: true,
+    sortOrder: 6,
+  },
+  {
+    id: 'addon-extra-months-12',
+    slug: 'extra-months-12',
+    name: 'Perpanjang 12 Bulan',
+    description: 'Perpanjang masa aktif undangan 12 bulan setelah berakhir.',
+    price: 150000,
+    isPublished: true,
+    sortOrder: 7,
+  },
+  {
+    id: 'addon-remove-branding',
+    slug: 'remove-branding',
+    name: 'Hapus Branding akarasa',
+    description: 'Hapus logo "Powered by akarasa" dari footer undangan.',
+    price: 50000,
+    isPublished: true,
+    sortOrder: 8,
+  },
+  {
+    id: 'addon-extra-gallery',
+    slug: 'extra-gallery-20',
+    name: 'Gallery 20 Foto',
+    description: 'Tambah kapasitas gallery hingga 20 foto (di atas limit tier).',
+    price: 50000,
+    isPublished: true,
+    sortOrder: 9,
+  },
+  {
+    id: 'addon-video-bg',
+    slug: 'video-background',
+    name: 'Video Background',
+    description: 'Ganti cover foto dengan video background sinematik.',
+    price: 100000,
+    tierCode: 'premium',
+    isPublished: true,
+    sortOrder: 10,
+  },
+  {
+    id: 'addon-ig-story-template',
+    slug: 'ig-story-template',
+    name: 'Instagram Story Template',
+    description: 'Template Story IG yang tamu bisa screenshot & share.',
+    price: 50000,
+    isPublished: true,
+    sortOrder: 11,
+  },
+  {
+    id: 'addon-love-story-video',
+    slug: 'love-story-video',
+    name: 'Love Story Video',
+    description: 'Embed video prewedding di section Love Story.',
+    price: 75000,
+    isPublished: true,
+    sortOrder: 12,
+  },
+  {
+    id: 'addon-gift-registry',
+    slug: 'gift-registry',
+    name: 'Gift Registry',
+    description: 'Link ke Tokopedia/Shopee wishlist tamu bisa beli langsung.',
+    price: 50000,
+    isPublished: true,
+    sortOrder: 13,
+  },
+  {
+    id: 'addon-priority-support',
+    slug: 'priority-support',
+    name: 'Priority Support',
+    description: 'WhatsApp dedicated support 24/7 selama 7 hari sebelum acara.',
+    price: 100000,
+    isPublished: true,
+    sortOrder: 14,
+  },
+];
+
+export function getTier(code: TierCode): Tier | undefined {
+  return TIERS.find((t) => t.code === code);
+}
+
+export function getAddOn(slug: string): AddOn | undefined {
+  return ADDONS.find((a) => a.slug === slug);
+}
+
+export function getAddOnsForTier(tier: TierCode): AddOn[] {
+  return ADDONS.filter((a) => !a.tierCode || a.tierCode === tier);
+}

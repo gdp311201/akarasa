@@ -1,0 +1,35 @@
+{
+  "name": "akarasa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "akarasa — akar + rasa. E-invitation platform Indonesia.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "db:generate": "pnpm --filter @akarasa/db prisma:generate",
+    "db:push": "pnpm --filter @akarasa/db prisma:push",
+    "db:migrate": "pnpm --filter @akarasa/db prisma:migrate",
+    "db:studio": "pnpm --filter @akarasa/db prisma:studio",
+    "db:seed": "tsx scripts/seed.ts",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.2",
+    "@biomejs/biome": "^1.9.4",
+    "prettier": "^3.3.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

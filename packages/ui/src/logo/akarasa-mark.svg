@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="akarasa logo">
+  <!-- Batang + benih (akar tumbuh ke atas) -->
+  <path d="M32 8 C28 20 26 32 28 44 C30 52 32 56 32 56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <!-- Daun kiri -->
+  <path d="M28 28 C20 26 14 30 14 36 C20 38 26 36 28 30" fill="currentColor" opacity="0.8"/>
+  <!-- Daun kanan -->
+  <path d="M32 22 C40 20 46 24 46 30 C40 32 34 30 32 24" fill="currentColor" opacity="0.6"/>
+  <!-- Akar menyebar ke bawah -->
+  <path d="M32 56 C28 58 24 60 22 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 56 C36 58 40 60 42 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 56 L32 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>
