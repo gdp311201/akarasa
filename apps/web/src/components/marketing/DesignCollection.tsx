@@ -7,7 +7,6 @@ import { ALL_TEMPLATES } from '@akarasa/invitations';
 import { cn } from '@akarasa/ui';
 
 export function DesignCollection() {
-  // Group by series
   const elegant = ALL_TEMPLATES.filter((t) => t.series === 'elegant');
   const royal = ALL_TEMPLATES.filter((t) => t.series === 'royal');
 
@@ -58,7 +57,7 @@ function TemplateGroup({
         {templates.map((tpl, idx) => (
           <ScrollReveal key={tpl.slug} direction="up" delay={idx * 80}>
             <Link
-              href={`/i/demo-${tpl.slug}?to=Tamu+Undangan`}
+              href={`/i/demo/${tpl.slug}?to=Tamu+Undangan`}
               target="_blank"
               className="group block rounded-2xl overflow-hidden border border-netral-300/40 bg-akar-putih hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >

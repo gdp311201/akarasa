@@ -6,7 +6,7 @@ import { ALL_TEMPLATES } from '@akarasa/invitations';
 import Link from 'next/link';
 import { formatRupiah, TIERS } from '@akarasa/config';
 
-export const metadata = { title: 'Katalog Desain' };
+export const metadata = { title: 'Katalog Desain — akarasa' };
 
 export default function KatalogPage() {
   const elegant = ALL_TEMPLATES.filter((t) => t.series === 'elegant');
@@ -46,7 +46,7 @@ function TemplateGroup({ title, subtitle, templates, className }: {
         {templates.map((tpl) => (
           <Link
             key={tpl.slug}
-            href={`/i/demo-${tpl.slug}?to=Tamu+Undangan`}
+            href={`/i/demo/${tpl.slug}?to=Tamu+Undangan`}
             target="_blank"
             className="group block rounded-2xl overflow-hidden border border-netral-300/40 hover:shadow-lg transition-all hover:-translate-y-1"
           >
