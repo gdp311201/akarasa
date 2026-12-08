@@ -148,7 +148,7 @@ export default async function InvitationPage({ params }: PageProps) {
         if (g.type === 'BANK_TRANSFER') {
           return {
             id: g.id, type: 'bank-transfer' as const,
-            bankName: g.bankName ?? '', accountNumber: g.accountNumber ?? '',
+            bankName: g.label ?? '', accountNumber: g.accountNumber ?? '',
             accountName: g.accountName ?? '', bankLogo: g.bankLogo ?? undefined,
             copyLabel: 'Salin Rekening', copiedLabel: 'Berhasil Disalin',
           };

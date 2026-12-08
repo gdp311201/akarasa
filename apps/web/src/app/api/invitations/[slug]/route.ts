@@ -47,8 +47,8 @@ export async function GET(
     where: { invitationId: invitation.id },
     create: {
       invitationId: invitation.id,
-      totalViews: { increment: 1 },
-      uniqueViews: { increment: isUnique ? 1 : 0 },
+      totalViews: 1,
+      uniqueViews: isUnique ? 1 : 0,
     },
     update: {
       totalViews: { increment: 1 },

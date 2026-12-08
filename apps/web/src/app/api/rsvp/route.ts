@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { db, rsvpRepo, analyticsRepo, guestRepo } from '@akarasa/db';
 import { analytics, EVENTS } from '@/lib/analytics';
 import { checkRateLimit, rsvpLimiter } from '@/lib/ratelimit';
-import type { ApiResponse, RSVP } from '@akarasa/types';
+import type { ApiResponse } from '@akarasa/types';
 
 const RSVP_SCHEMA = z.object({
   invitationId: z.string().cuid(),
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
   }
 
   // Insert RSVP
-  const rsvp: RSVP = await rsvpRepo.create({
+  const rsvp = await rsvpRepo.create({
     guestName: data.guestName,
     message: data.message,
     attendance: data.attendance,
@@ -92,14 +92,14 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
   if (data.attendance === 'ATTENDING') {
     await db.invitationAnalytics.upsert({
       where: { invitationId: data.invitationId },
-      create: { invitationId: data.invitationId, rsvpYesCount: { increment: 1 }, totalPax: { increment: data.paxCount } },
+      create: { invitationId: data.invitationId, rsvpYesCount: 1, totalPax: data.paxCount },
       update: { rsvpYesCount: { increment: 1 }, totalPax: { increment: data.paxCount } },
     });
   } else if (data.attendance === 'NOT_ATTENDING') {
     await analyticsRepo.trackEvent(data.invitationId, 'gift'); // reuse trackEvent pattern
     await db.invitationAnalytics.upsert({
       where: { invitationId: data.invitationId },
-      create: { invitationId: data.invitationId, rsvpNoCount: { increment: 1 } },
+      create: { invitationId: data.invitationId, rsvpNoCount: 1 },
       update: { rsvpNoCount: { increment: 1 } },
     });
   }
