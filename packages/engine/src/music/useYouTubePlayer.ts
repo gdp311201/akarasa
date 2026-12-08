@@ -97,7 +97,7 @@ export function useYouTubePlayer(
           onStateChange: (e) => {
             // Manual loop: when video ends, seek back to 0 and play
             if (e.data === YT.PlayerState.ENDED && optionsRef.current.loop) {
-              e.target.seekTo(0);
+              e.target.seekTo(0, true);
               e.target.playVideo();
             }
             optionsRef.current.onStateChange?.(e);

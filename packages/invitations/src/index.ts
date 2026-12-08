@@ -12,19 +12,19 @@
 export { InvitationRenderer, templateRegistry, getTemplate, getTemplateConfig, ALL_TEMPLATES, type TemplateProps } from './renderer';
 
 // Re-export all templates
-export { ArcanaTemplate, arcanaConfig } from './arcana';
-export { HarmonyTemplate, harmonyConfig } from './harmony';
-export { AetherBlueTemplate, aetherBlueConfig } from './aether-blue';
-export { AetherRedTemplate, aetherRedConfig } from './aether-red';
-export { SunnyTemplate, sunnyConfig } from './sunny';
-export { ParadiseTemplate, paradiseConfig } from './paradise';
-export { RoselineTemplate, roselineConfig } from './roseline';
-export { SiennaTemplate, siennaConfig } from './sienna';
-export { ElixirTemplate, elixirConfig } from './elixir';
-export { HeritageTemplate, heritageConfig } from './heritage';
-export { SoraTemplate, soraConfig } from './sora';
-export { VelvetTemplate, velvetConfig } from './velvet';
-export { ZenTemplate, zenConfig } from './zen';
+export { ArcanaTemplate, arcanaConfig } from './templates/arcana';
+export { HarmonyTemplate, harmonyConfig } from './templates/harmony';
+export { AetherBlueTemplate, aetherBlueConfig } from './templates/aether-blue';
+export { AetherRedTemplate, aetherRedConfig } from './templates/aether-red';
+export { SunnyTemplate, sunnyConfig } from './templates/sunny';
+export { ParadiseTemplate, paradiseConfig } from './templates/paradise';
+export { RoselineTemplate, roselineConfig } from './templates/roseline';
+export { SiennaTemplate, siennaConfig } from './templates/sienna';
+export { ElixirTemplate, elixirConfig } from './templates/elixir';
+export { HeritageTemplate, heritageConfig } from './templates/heritage';
+export { SoraTemplate, soraConfig } from './templates/sora';
+export { VelvetTemplate, velvetConfig } from './templates/velvet';
+export { ZenTemplate, zenConfig } from './templates/zen';
 
 // Section components (for custom templates that compose their own)
 export {
