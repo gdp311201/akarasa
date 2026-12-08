@@ -126,7 +126,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ success: false, error: 'Login required' }, { status: 401 });
   }
 
-  const orders = await orderRepo.findByUserId(session.user.id);
+  const orders = await orderRepo.findByUserId(session.user.id!);
   return NextResponse.json({
     success: true,
     data: orders.map((o) => ({

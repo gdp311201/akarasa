@@ -77,12 +77,11 @@ export async function PUT(request: NextRequest): Promise<NextResponse<ApiRespons
   await db.gift.createMany({
     data: items.map((item, idx) => ({
       invitationId,
-      type: item.type.toUpperCase().replace('-', '_') as never,
-      label: 'label' in item ? item.label : item.type,
+      type: item.type.toUpperCase().replace('-', '_') as 'BANK_TRANSFER' | 'PHYSICAL' | 'REGISTRY' | 'EWALLET',
+      label: ('label' in item && item.label) ? item.label : item.type,
       accountNumber: 'accountNumber' in item ? item.accountNumber : null,
       accountName: 'accountName' in item ? item.accountName : null,
-      bankName: 'bankName' in item ? item.bankName : null,
-      bankLogo: 'bankLogo' in item ? item.bankLogo : null,
+      bankLogo: ('bankLogo' in item && item.bankLogo) ? item.bankLogo : null,
       eWalletType: 'walletType' in item ? item.walletType : null,
       eWalletNumber: 'number' in item ? item.number : null,
       eWalletQR: 'eWalletQR' in item ? item.eWalletQR : null,

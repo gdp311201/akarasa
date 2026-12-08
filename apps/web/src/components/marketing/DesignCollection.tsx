@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { Container, Eyebrow, Heading, Badge, Button } from '@akarasa/ui';
 import { ScrollReveal } from '@akarasa/engine';
