@@ -8,6 +8,9 @@
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
   },
+  "prisma": {
+    "schema": "packages/db/prisma/schema.prisma"
+  },
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
