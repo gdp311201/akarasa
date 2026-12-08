@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { ALL_TEMPLATES } from '@akarasa/invitations';
 
 /**
- * Preview route — renders the actual envelope.id HTML template in an iframe.
- * The HTML files are static, hosted at /templates/{slug}.html in the public directory.
+ * Preview route — renders template via proxy API in an iframe.
+ * The API route fetches envelope.id demo HTML and replaces branding.
  *
  * URL: /preview/elixir
  */
@@ -35,7 +35,7 @@ export default async function PreviewPage({ params }: PageProps) {
 
   return (
     <div className="fixed inset-0 flex flex-col bg-akar-gelap">
-      {/* Top bar — akarasa branding + back button */}
+      {/* Top bar */}
       <div className="flex items-center justify-between px-4 py-2 bg-akar-gelap text-akar-putih border-b border-akar-kayu/30 z-10">
         <div className="flex items-center gap-3">
           <Link href="/katalog" className="text-sm hover:text-akar-pasir transition-colors">
@@ -45,7 +45,7 @@ export default async function PreviewPage({ params }: PageProps) {
           <span className="font-display text-sm">akarasa</span>
           <span className="text-netral-600">—</span>
           <span className="text-sm text-akar-pasir">{config.name}</span>
-          <span className="text-[10px] uppercase tracking-wider text-netral-500">
+          <span className="text-[10px] uppercase tracking-wider text-netral-500 hidden sm:inline">
             {config.mood.join(' · ')}
           </span>
         </div>
@@ -57,9 +57,9 @@ export default async function PreviewPage({ params }: PageProps) {
         </Link>
       </div>
 
-      {/* Iframe — renders the actual template HTML */}
+      {/* Iframe — loads template via proxy API */}
       <iframe
-        src={`/templates/${slug}.html`}
+        src={`/api/template-preview/${slug}`}
         className="flex-1 w-full border-0"
         title={`Preview ${config.name}`}
         allow="autoplay; fullscreen"
