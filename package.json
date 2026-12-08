@@ -19,7 +19,6 @@
     "db:migrate": "pnpm --filter @akarasa/db prisma:migrate",
     "db:studio": "pnpm --filter @akarasa/db prisma:studio",
     "db:seed": "tsx scripts/seed.ts",
-    "postinstall": "pnpm db:generate",
     "clean": "turbo clean && rm -rf node_modules"
   },
   "devDependencies": {
