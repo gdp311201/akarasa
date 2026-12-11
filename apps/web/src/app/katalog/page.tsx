@@ -43,17 +43,18 @@ function TemplateGroup({ title, subtitle, templates, className }: {
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {templates.map((tpl) => {
-          // Royal templates use /preview/{slug} (static HTML via iframe)
-          // Elegant templates use /i/demo/{slug} (React component)
+          // Royal templates: direct link to static HTML (no iframe, full page)
+          // Elegant templates: React demo route
           const previewHref = tpl.series === 'royal'
-            ? `/preview/${tpl.slug}`
+            ? `/templates/${tpl.slug}.html`
             : `/i/demo/${tpl.slug}?to=Tamu+Undangan`;
 
           return (
-            <Link
+            <a
               key={tpl.slug}
               href={previewHref}
               target="_blank"
+              rel="noopener noreferrer"
               className="group block rounded-2xl overflow-hidden border border-netral-300/40 hover:shadow-lg transition-all hover:-translate-y-1"
             >
               <div className="relative aspect-[3/4] flex flex-col items-center justify-center p-6 text-center"
@@ -82,7 +83,7 @@ function TemplateGroup({ title, subtitle, templates, className }: {
                 </p>
                 <p className="text-xs font-medium text-akar-tanah group-hover:underline">Preview →</p>
               </div>
-            </Link>
+            </a>
           );
         })}
       </div>

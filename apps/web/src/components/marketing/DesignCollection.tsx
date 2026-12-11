@@ -54,15 +54,18 @@ function TemplateGroup({
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {templates.map((tpl, idx) => {
+          // Royal templates: direct link to static HTML (no iframe, full page)
+          // Elegant templates: React demo route
           const previewHref = tpl.series === 'royal'
-            ? `/preview/${tpl.slug}`
+            ? `/templates/${tpl.slug}.html`
             : `/i/demo/${tpl.slug}?to=Tamu+Undangan`;
 
           return (
             <ScrollReveal key={tpl.slug} direction="up" delay={idx * 80}>
-              <Link
+              <a
                 href={previewHref}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="group block rounded-2xl overflow-hidden border border-netral-300/40 bg-akar-putih hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
                 <div
@@ -104,7 +107,7 @@ function TemplateGroup({
                     <p className="text-xs font-medium text-akar-tanah group-hover:underline">Preview →</p>
                   </div>
                 </div>
-              </Link>
+              </a>
             </ScrollReveal>
           );
         })}
